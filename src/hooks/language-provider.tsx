@@ -11,7 +11,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const animations = useRef<Animation[]>([])
   useEffect(() => {
     document.documentElement.lang = language
-    document.title = language === 'ru' ? 'Екатерина Меламуд — Project & Operations Manager' : 'Ekaterina Melamud — Project & Operations Manager'
+    document.title = language === 'ru' ? 'Екатерина Меламуд — руководитель проектов' : 'Ekaterina Melamud — Project Manager'
   }, [language])
   useEffect(() => () => { switchSequence.current++; animations.current.forEach(animation => animation.cancel()) }, [])
 

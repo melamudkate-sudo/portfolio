@@ -11,16 +11,16 @@ import './cases/cases.css'
 type CaseId = (typeof CASES)[number]['id']
 const CASE_ICONS = { scrum: Workflow, dealers: Globe2, video: ChartNoAxesCombined, tender: BriefcaseBusiness, erp: CalendarDays }
 const VISUALS = { scrum: ProjectSystemVisual, dealers: PartnerLaunchVisual, video: VideoEconomicsVisual, tender: TenderVisual, erp: ERPCalendarVisual }
-const CASE_GOALS: Partial<Record<CaseId, Goal>> = {
+const CASE_GOALS: Record<CaseId, Goal> = {
   scrum: 'project_video_system',
+  dealers: 'project_partner_site',
   video: 'project_production',
   tender: 'project_tender',
   erp: 'project_erp_calendar',
 }
 
 function trackProjectOpen(id: CaseId) {
-  const goal = CASE_GOALS[id]
-  if (goal) trackGoal(goal)
+  trackGoal(CASE_GOALS[id])
 }
 
 const MORE_ICONS = [WandSparkles, Gauge, Languages, FolderTree]
