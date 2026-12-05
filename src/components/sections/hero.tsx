@@ -1,11 +1,12 @@
 import { ArrowDown, ArrowUpRight, FileText, Send, Sparkles } from 'lucide-react'
 import { useLanguage } from '@/hooks/use-language'
-import { CONTACTS, RESUME_URL } from '@/lib/profile'
+import { CONTACTS, getResumeUrl } from '@/lib/profile'
 import { trackGoal, trackLinkGoal } from '@/lib/metrika'
 
 export function Hero() {
   const { language } = useLanguage()
   const ru = language === 'ru'
+  const resumeUrl = getResumeUrl(language)
   return <section id="top" className="hr-hero" aria-labelledby="hero-title">
     <div className="hero-grid-background" aria-hidden="true" />
     <div className="hr-container hero-layout">
@@ -18,7 +19,7 @@ export function Hero() {
           <a className="hr-button hr-button-primary" href="#work" onClick={() => trackGoal('projects_click')}>{ru ? 'Смотреть кейсы' : 'View case studies'}<ArrowUpRight size={19} aria-hidden="true" /></a>
           <a className="hr-button hr-button-ghost" href={CONTACTS.telegram} target="_blank" rel="noreferrer" onClick={event => trackLinkGoal(event, 'contact_telegram')}>{ru ? 'Написать в Telegram' : 'Message on Telegram'}<Send size={17} aria-hidden="true" /></a>
         </div>
-        <a className="hero-resume-link" href={RESUME_URL || '#resume'} target={RESUME_URL ? '_blank' : undefined} rel={RESUME_URL ? 'noreferrer' : undefined}><FileText size={17} aria-hidden="true" />{ru ? 'Открыть резюме в PDF' : 'Open résumé as PDF'}</a>
+        <a className="hero-resume-link" href={resumeUrl || '#resume'} target={resumeUrl ? '_blank' : undefined} rel={resumeUrl ? 'noreferrer' : undefined}><FileText size={17} aria-hidden="true" />{ru ? 'Открыть резюме в PDF' : 'Open résumé as PDF'}</a>
       </div>
     </div>
     <div className="hr-container hero-bottom"><p><span className="status-dot" />{ru ? 'Открыта к предложениям о работе' : 'Open to job opportunities'}</p><a href="#work">{ru ? 'Избранные проекты' : 'Selected projects'}<ArrowDown size={16} aria-hidden="true" /></a></div>
