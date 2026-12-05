@@ -492,7 +492,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 2px solid 
 .hero-resume-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; color: #435581; font-size: 13px; text-underline-offset: 3px; }
 .hero-resume-link:hover { color: var(--primary); text-decoration: underline; }
 .hero-copy .hr-button-ghost { white-space: normal; }
-@media (min-width:1101px) { .case-index { grid-template-columns: repeat(5,minmax(0,1fr)); } }
+@media (min-width:1101px) { .case-index { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (min-width:1240px) {
+  .case-index { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .case-index a, .case-index a:first-child, .case-index a:last-child { display: grid; grid-template-columns: 23px minmax(0,1fr) 15px; gap: 7px; padding-inline: 12px; }
+  .case-index a > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+  .case-index .case-nav-icon { width: 23px; }
+  .case-index a > svg { width: 15px; }
+}
 @media (max-width:560px) {
   .hero-resume-link { margin-top: 10px; font-size: 12px; }
 }
