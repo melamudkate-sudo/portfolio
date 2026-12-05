@@ -1,24 +1,47 @@
 import { useEffect, useRef } from 'react'
 import { trackViewOnce } from '@/lib/metrika'
 
+const VIEW_DWELL_MS = 900
+
 export function useGoalView(goal: 'projects_view' | 'contacts_view') {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     if (!heading.current || typeof IntersectionObserver === 'undefined') return
     let visible = false
-    const report = () => {
-      if (visible && document.visibilityState === 'visible' && trackViewOnce(goal)) observer.disconnect()
+    let completed = false
+    let pending: number | undefined
+
+    function stopTimer() {
+      if (pending === undefined) return
+      window.clearTimeout(pending)
+      pending = undefined
     }
-    // Observe the heading: the projects section is taller than the viewport.
+
+    function checkVisibility() {
+      if (completed || !visible || document.visibilityState !== 'visible') {
+        stopTimer()
+        return
+      }
+      if (pending !== undefined) return
+      // Do not count headings passed during a quick scroll or anchor animation.
+      pending = window.setTimeout(() => {
+        pending = undefined
+        if (!visible || document.visibilityState !== 'visible' || !trackViewOnce(goal)) return
+        completed = true
+        observer.disconnect()
+      }, VIEW_DWELL_MS)
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.5
-      report()
+      checkVisibility()
     }, { threshold: 0.5, rootMargin: '-72px 0px 0px 0px' })
     observer.observe(heading.current)
-    document.addEventListener('visibilitychange', report)
+    document.addEventListener('visibilitychange', checkVisibility)
     return () => {
+      stopTimer()
       observer.disconnect()
-      document.removeEventListener('visibilitychange', report)
+      document.removeEventListener('visibilitychange', checkVisibility)
     }
   }, [goal])
   return heading
