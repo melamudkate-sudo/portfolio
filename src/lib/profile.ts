@@ -7,13 +7,15 @@ export const CONTACTS = {
   phone: '+7 985 248-99-39',
 }
 
-// Enable each résumé link only when that language's PDF is part of the build.
-declare const __HAS_RESUME__: boolean
-declare const __HAS_RESUME_EN__: boolean
+// A new PDF gets a fresh URL so that browsers do not reuse an older copy.
+declare const __RESUME_RU_REVISION__: string | null
+declare const __RESUME_EN_REVISION__: string | null
 
 export function getResumeUrl(language: Language): string | undefined {
-  if (language === 'en') {
-    return __HAS_RESUME_EN__ ? `${import.meta.env.BASE_URL}resume-en.pdf` : undefined
-  }
-  return __HAS_RESUME__ ? `${import.meta.env.BASE_URL}resume.pdf` : undefined
+  const isEnglish = language === 'en'
+  const revision = isEnglish ? __RESUME_EN_REVISION__ : __RESUME_RU_REVISION__
+  if (!revision) return undefined
+
+  const filename = isEnglish ? 'resume-en.pdf' : 'resume.pdf'
+  return `${import.meta.env.BASE_URL}${filename}?v=${revision}`
 }
