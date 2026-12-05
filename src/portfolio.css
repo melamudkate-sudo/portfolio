@@ -488,3 +488,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 2px solid 
   .hero-layout { row-gap: 16px; padding-block: 10px; }
   .portrait-spark { width: 28px; height: 28px; right: 0; }.portrait-spark svg { width: 18px; }
 }
+
+.hero-resume-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; color: #435581; font-size: 13px; text-underline-offset: 3px; }
+.hero-resume-link:hover { color: var(--primary); text-decoration: underline; }
+.hero-copy .hr-button-ghost { white-space: normal; }
+@media (min-width:1101px) { .case-index { grid-template-columns: repeat(5,minmax(0,1fr)); } }
+@media (max-width:560px) {
+  .hero-resume-link { margin-top: 10px; font-size: 12px; }
+}

@@ -8,12 +8,17 @@ export const CASES = [
     id: 'scrum', category: c('Управление командой', 'Team operations'), nav: c('Проектная система', 'Project system'),
     title: c('Перестройка проектной системы отдела дизайна и контента', 'Rebuilding the project system for design and content'),
     intro: c('Спроектировала и внедрила новый способ проектной работы команды: структуру задач, двухнедельные спринты, регулярные встречи, контроль загрузки, сроков и зависимостей.', 'Designed and introduced a new way of managing team projects: task structure, two-week sprints, regular meetings, capacity, deadlines and dependencies.'),
+    summary: [
+      { label: c('Моя ответственность', 'My responsibilities'), text: c('Спроектировала правила постановки задач, планировала спринты и загрузку, синхронизировала сроки и зависимости.', 'Designed the task workflow, planned sprints and capacity, and coordinated deadlines and dependencies.') },
+      { label: c('С кем работала', 'Who I worked with'), text: c('Команда дизайна и контента, затем команда e-commerce. Отвечала за организацию проектной работы.', 'Design and content first, then e-commerce. I was responsible for organising project delivery.') },
+    ],
     outcome: c('В одном спринте держала в фокусе около 150 задач: сроки, ответственных, приоритеты и зависимости. После изменений в операционной модели отдела объём выполняемых задач вырос примерно на 20%, а доля просроченных снизилась на 40%.', 'I kept around 150 tasks in focus within a sprint: deadlines, owners, priorities and dependencies. Following changes to the department’s operating model, completed task volume grew by about 20% and the share of overdue tasks fell by 40%.'),
     metrics: [
       { value: c('≈150', '≈150'), label: c('задач в фокусе спринта', 'tasks in focus per sprint') },
       { value: c('−40%', '−40%'), label: c('доля просроченных задач', 'share of overdue tasks') },
       { value: c('+20%', '+20%'), label: c('объём выполняемых задач', 'completed task volume') },
     ],
+    note: c('Изменения показателей относятся к работе отдела в целом после перестройки процессов, а не только к внедрению Scrum.', 'The changes reflect the department’s overall results after the workflow overhaul, not just the introduction of Scrum.'),
     context: c('Большое количество параллельных задач по новым продуктам, дизайну, упаковке, инструкциям, контенту, видео и локализации требовало единой системы управления.', 'Parallel work on new products, design, packaging, manuals, content, video and localisation needed a shared management system.'),
     role: c('Самостоятельно спроектировала и внедрила новую логику проектной работы отдела, а после успешного внедрения масштабировала подход на команду e-commerce.', 'Independently designed and introduced the department’s new project workflow, then extended the approach to the e-commerce team after successful implementation.'),
     changes: [
@@ -25,6 +30,29 @@ export const CASES = [
     ],
     result: c('Отдел работает по единой структуре задач и спринтов; подход масштабирован на e-commerce. Изменения операционной модели сопровождались ростом объёма выполняемых задач примерно на 20% и снижением доли просроченных на 40%. Эти показатели относятся к операционной модели в целом.', 'The department uses a shared task and sprint structure, and the approach was extended to e-commerce. Changes to the operating model were accompanied by about 20% growth in completed task volume and a 40% reduction in the overdue share. These figures refer to the overall operating model.'),
     tags: ['Bitrix24 Scrum Pro', 'Scrum', 'Agile', 'Facilitation', 'Capacity Planning', 'Process Design'],
+  },
+  {
+    id: 'dealers', category: c('Запуск B2B-проекта', 'B2B project launch'), nav: c('Сайт для партнёров', 'Partner website'),
+    title: c('B2B-сайт для иностранных партнёров', 'B2B website for international partners'),
+    intro: c('Довела проект от требований до публикации: подготовила структуру и материалы, собрала страницу и проверила её перед запуском.', 'Took the project from requirements to publication: structured the page and its content, built it and tested it before launch.'),
+    summary: [
+      { label: c('Моя ответственность', 'My responsibilities'), text: c('Собрала требования, спроектировала структуру, подготовила материалы и собрала страницу.', 'Gathered requirements, designed the structure, prepared the content and built the page.') },
+      { label: c('С кем работала', 'Who I worked with'), text: c('Согласовала материалы с коллегами и участвовала в публикации.', 'Coordinated internal approvals and helped publish the site.') },
+    ],
+    outcome: c('Опубликована B2B-страница для иностранных партнёров. Информация, которую нужно было собрать и согласовать внутри компании, стала доступна в одном месте.', 'The B2B page was published for international partners. Information gathered and approved internally became available in one place.'),
+    metrics: [
+      { value: c('B2B', 'B2B'), label: c('для иностранных партнёров', 'for international partners') },
+      { value: c('Опубликовано', 'Published'), label: c('готовая страница', 'completed page') },
+    ],
+    context: c('Нужна была отдельная страница с информацией для потенциальных иностранных дилеров.', 'The company needed a dedicated page with information for prospective international dealers.'),
+    role: c('Собрала вводные, подготовила структуру и материалы, согласовала текст внутри компании. Собрала страницу и проверила, как она работает перед публикацией.', 'Gathered requirements, structured and prepared content, and coordinated internal approval. Built the page and tested it before publication.'),
+    changes: [
+      work('Требования и структура', 'Requirements and structure', 'Определила, какую информацию нужно показать партнёрам и как её сгруппировать.', 'Identified what partners needed to see and how to group it.'),
+      work('Материалы и согласование', 'Content and approval', 'Собрала информацию и согласовала содержание страницы с коллегами.', 'Gathered the information and coordinated content approvals with colleagues.'),
+      work('Сборка и запуск', 'Build and launch', 'Собрала и проверила страницу, участвовала в публикации.', 'Built and tested the page, then took part in publication.'),
+    ],
+    result: c('Проект дошёл до публикации: у партнёров появился отдельный источник информации о сотрудничестве.', 'The project reached publication, giving partners a dedicated source of information about working with the company.'),
+    tags: ['B2B', 'Website Delivery', 'Requirements', 'Content', 'QA'],
   },
   {
     id: 'video', category: c('Экономика и аналитика', 'Economics and analysis'), nav: c('Видеопроизводство', 'Video production'),
@@ -106,9 +134,6 @@ export const MORE_PROJECTS = [
   { id: 'launch', title: c('Подготовка и локализация продуктов', 'Product preparation and localisation'),
     text: c('Координировала подготовку материалов для зарубежных рынков: приоритеты, зависимости, трудоёмкость, ресурсы и готовность. Работа включала локализацию на русский, английский и китайский и синхронизацию product, operations, design, content и production.', 'Coordinated asset preparation for international markets: priorities, dependencies, effort, resources and readiness. This included Russian, English and Chinese localisation and coordination across product, operations, design, content and production.'),
     facts: [c('≈10 моделей в подготовке', '≈10 models in preparation')] },
-  { id: 'dealers', title: c('Сайт для иностранных дилеров', 'Website for international dealers'),
-    text: c('Собрала и структурировала информацию для будущих иностранных партнёров, подготовила содержание страницы и согласовала его внутри компании. Довела проект от бизнес-задачи и структуры материалов до готовой страницы и участвовала в публикации на зарубежной инфраструктуре.', 'Collected and structured information for prospective international partners, prepared the page content and coordinated internal approval. Took the project from business needs and content structure to a finished page and helped publish it on international infrastructure.'),
-    facts: [c('От бизнес-задачи до публикации', 'From business needs to publication')] },
   { id: 'storage', title: c('Архитектура внутреннего хранилища', 'Internal storage architecture'),
     text: c('Пересобрала структуру папок, именование, ответственность, права доступа, передачу и архивирование материалов. Продумала переход так, чтобы сохранить рабочие ссылки и взаимодействие внутренних команд и подрядчиков.', 'Rebuilt folder structure, naming, ownership, permissions, handoffs and archiving. Planned the transition to preserve working links and collaboration between internal teams and contractors.'),
     facts: [c('Переход с сохранением рабочих ссылок', 'A transition preserving working links')] },

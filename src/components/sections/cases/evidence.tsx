@@ -64,3 +64,17 @@ export function ERPCalendarVisual({ language }: Props) {
     <p className="erp-adoption">{ru ? 'Часть логики и интерфейсных решений вошла в продукт' : 'Some workflow and interface solutions were adopted in the product'}</p>
   </div>
 }
+
+export function PartnerLaunchVisual({ language }: Props) {
+  const ru = language === 'ru'
+  const stages = [
+    { Icon: ClipboardList, label: ru ? 'Требования' : 'Requirements', detail: ru ? 'Какая информация нужна партнёрам' : 'What partners need to know' },
+    { Icon: Layers, label: ru ? 'Структура' : 'Structure', detail: ru ? 'Блоки страницы и содержание' : 'Page sections and content' },
+    { Icon: UsersRound, label: ru ? 'Согласование' : 'Approval', detail: ru ? 'Проверка материалов с коллегами' : 'Review with colleagues' },
+    { Icon: Check, label: ru ? 'Запуск' : 'Launch', detail: ru ? 'Сборка, проверка и публикация' : 'Build, testing and publication' },
+  ]
+  return <div className="project-system-visual">
+    <div className="visual-heading"><Flag size={20} aria-hidden="true" /><h4>{ru ? 'От требований до публикации' : 'From requirements to publication'}</h4></div>
+    <ol className="system-architecture">{stages.map(({ Icon, label, detail }) => <li key={label}><Icon size={22} aria-hidden="true" /><div><strong>{label}</strong><span>{detail}</span></div><ArrowRight className="architecture-arrow" size={17} aria-hidden="true" /></li>)}</ol>
+  </div>
+}

@@ -81,3 +81,10 @@
   .flagship-tender .flagship-results { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .flagship-tender .flagship-metrics { margin: 0; align-content: center; }
 }
+
+.case-anchor-alias { display: block; position: relative; scroll-margin-top: 85px; }
+.flagship-responsibility { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 21px; }
+.flagship-responsibility > div { background: #f5f7fc; border: 1px solid #dfe7f3; border-radius: 12px; padding: 14px 16px; }
+.flagship-responsibility dt { color: #23395f; font-size: 13px; font-weight: 650; }
+.flagship-responsibility dd { margin-top: 5px; color: #384963; font-size: 14px; line-height: 1.5; }
+@media (max-width:560px) { .flagship-responsibility { grid-template-columns: 1fr; gap: 9px; } }

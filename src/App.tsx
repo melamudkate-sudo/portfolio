@@ -41,9 +41,9 @@ function App() {
       <Navbar />
       <main className="language-surface relative z-10 overflow-x-clip">
         <Hero />
+        <Cases />
         <About />
         <Education />
-        <Cases />
         <Skills />
         <Tools />
         <Growth />
