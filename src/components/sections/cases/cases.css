@@ -82,3 +82,12 @@
 .flagship-responsibility dt { color: #23395f; font-size: 13px; font-weight: 650; }
 .flagship-responsibility dd { margin-top: 5px; color: #384963; font-size: 14px; line-height: 1.5; }
 @media (max-width:560px) { .flagship-responsibility { grid-template-columns: 1fr; gap: 9px; } }
+
+/* The partner case has two metrics; size its longer status to its own column. */
+#case-dealers .flagship-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#case-dealers .flagship-metrics > div:last-child { container-type: inline-size; }
+#case-dealers .flagship-metrics > div:last-child dt {
+  font-size: 16px;
+  font-size: clamp(16px, 13cqi, 30px);
+  overflow-wrap: anywhere;
+}
