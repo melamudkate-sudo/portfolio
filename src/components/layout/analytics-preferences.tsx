@@ -44,17 +44,17 @@ export function AnalyticsPreferences({ open, onClose }: { open: boolean; onClose
     onKeyDown={event => { if (event.key === 'Escape' && open && choice) onClose() }}>
     <div className="analytics-heading">
       <Cookie className="analytics-icon" size={16} aria-hidden="true" />
-      <h2 id="analytics-title">{ru ? 'Аналитические cookies' : 'Analytics cookies'}</h2>
+      <h2 id="analytics-title">{ru ? 'Куки для статистики' : 'Cookies for site stats'}</h2>
       <a href={ru ? '/privacy.html' : '/privacy-en.html'}
         aria-label={ru ? 'Подробнее: политика обработки данных' : 'Learn more: privacy policy'}>
         {ru ? 'Подробнее' : 'Learn more'}
       </a>
     </div>
-    <p>{ru ? 'Cookies Яндекс Метрики для статистики.' : 'Yandex Metrica cookies for visit statistics.'}</p>
+    <p>{ru ? 'Смотрю статистику посещений в Яндекс Метрике.' : 'I use Yandex Metrica to see how the site is used.'}</p>
     {open && choice && <p className="analytics-status">{choice === 'allow' ? (ru ? 'Сейчас аналитика включена.' : 'Analytics is currently on.') : (ru ? 'Сейчас аналитика выключена.' : 'Analytics is currently off.')}</p>}
     <div className="analytics-actions">
-      <button type="button" className="hr-button" onClick={() => choose('deny')}>{ru ? 'Отказаться' : 'Decline'}</button>
-      <button type="button" className="hr-button" onClick={() => choose('allow')}>{ru ? 'Разрешить аналитику' : 'Allow analytics'}</button>
+      <button type="button" className="hr-button" onClick={() => choose('deny')}>{ru ? 'Нет, спасибо' : 'No thanks'}</button>
+      <button type="button" className="hr-button" onClick={() => choose('allow')}>{ru ? 'Разрешить' : 'Allow'}</button>
       {open && choice && <button type="button" className="analytics-dismiss" onClick={onClose}>{ru ? 'Закрыть' : 'Close'}</button>}
     </div>
   </section>
