@@ -510,20 +510,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 2px solid 
 .footer-utility button { cursor: pointer; }
 .footer-utility :is(a,button):hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .analytics-panel {
-  position: fixed; z-index: 51; bottom: max(16px, env(safe-area-inset-bottom)); right: max(16px, env(safe-area-inset-right));
-  width: min(406px, calc(100% - 32px)); max-height: calc(100dvh - 100px); overflow: auto;
-  display: grid; grid-template-columns: 31px minmax(0,1fr); align-items: start; gap: 10px 12px;
-  padding: 18px; border: 1px solid #dfe5f5; border-radius: 12px; background: #fff;
-  box-shadow: 0 10px 36px #21355819; color: var(--ink);
+  position: fixed; z-index: 51;
+  bottom: max(10px, env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right));
+  width: min(328px, calc(100% - 20px)); max-height: calc(100dvh - 80px); overflow: auto;
+  display: grid; gap: 5px;
+  padding: 9px 11px; border: 1px solid #dfe5f5; border-radius: 10px; background: #fff;
+  box-shadow: 0 6px 24px #21355819; color: var(--ink);
 }
 .analytics-panel:focus { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.analytics-icon { box-sizing: content-box; padding: 6px; border: 1px solid #dde5fb; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); }
-.analytics-panel h2 { font-size: 15px; font-weight: 580; letter-spacing: -.02em; }
-.analytics-panel p { margin: 4px 0; font-size: 13px; line-height: 1.5; color: var(--body-ink); }
+.analytics-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.analytics-icon { flex: 0 0 auto; color: var(--accent-ink); }
+.analytics-heading h2 { font-size: 13px; font-weight: 580; letter-spacing: -.02em; }
+.analytics-panel p { margin: 0; font-size: 12px; line-height: 1.35; color: var(--body-ink); }
 .analytics-panel .analytics-status { font-weight: 550; color: var(--ink); }
-.analytics-panel a { color: #3e50c8; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
-.analytics-actions { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.analytics-actions .hr-button { min-width: 0; min-height: 44px; padding: 8px; border-color: #d7ddf9; background: #f7f9ff; color: #3145ba; font-size: 12px; text-align: center; cursor: pointer; }
+.analytics-heading a { margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 24px; color: #3e50c8; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.analytics-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.analytics-actions .hr-button { min-width: 0; min-height: 44px; padding: 5px; border-color: #d7ddf9; background: #f7f9ff; color: #3145ba; font-size: 12px; text-align: center; cursor: pointer; }
 .analytics-actions .hr-button:hover { background: var(--accent-soft); }
 .analytics-dismiss { grid-column: 1/-1; min-height: 32px; font-size: 12px; color: var(--body-ink); cursor: pointer; }
-@media (max-width: 380px) { .analytics-panel { padding: 13px; gap: 8px; } .analytics-panel p { font-size: 12px; } }

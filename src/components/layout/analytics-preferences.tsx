@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Shield } from 'lucide-react'
+import { Cookie } from 'lucide-react'
 import { useLanguage } from '@/hooks/use-language'
 import { onAnalyticsChoiceChanged, readAnalyticsChoice, saveAnalyticsChoice, type AnalyticsChoice } from '@/lib/analytics-choice'
 import { startMetrika, stopMetrika } from '@/lib/metrika'
@@ -42,13 +42,16 @@ export function AnalyticsPreferences({ open, onClose }: { open: boolean; onClose
   if (choice && !open) return null
   return <section ref={panel} tabIndex={-1} aria-labelledby="analytics-title" className="analytics-panel"
     onKeyDown={event => { if (event.key === 'Escape' && open && choice) onClose() }}>
-    <Shield className="analytics-icon" size={18} aria-hidden="true" />
-    <div>
-      <h2 id="analytics-title">{ru ? 'Аналитика сайта' : 'Site analytics'}</h2>
-      <p>{ru ? 'Если разрешить аналитику, Яндекс Метрика покажет, какие кейсы читают и как часто открывают резюме. Без аналитики сайт работает так же.' : 'With your permission, Yandex Metrica helps me see which case studies and résumé links are opened. The site works the same without analytics.'}</p>
-      {open && choice && <p className="analytics-status">{choice === 'allow' ? (ru ? 'Сейчас аналитика включена.' : 'Analytics is currently on.') : (ru ? 'Сейчас аналитика выключена.' : 'Analytics is currently off.')}</p>}
-      <a href={ru ? '/privacy.html' : '/privacy-en.html'}>{ru ? 'Политика обработки данных' : 'Privacy policy'}</a>
+    <div className="analytics-heading">
+      <Cookie className="analytics-icon" size={16} aria-hidden="true" />
+      <h2 id="analytics-title">{ru ? 'Аналитические cookies' : 'Analytics cookies'}</h2>
+      <a href={ru ? '/privacy.html' : '/privacy-en.html'}
+        aria-label={ru ? 'Подробнее: политика обработки данных' : 'Learn more: privacy policy'}>
+        {ru ? 'Подробнее' : 'Learn more'}
+      </a>
     </div>
+    <p>{ru ? 'Cookies Яндекс Метрики для статистики.' : 'Yandex Metrica cookies for visit statistics.'}</p>
+    {open && choice && <p className="analytics-status">{choice === 'allow' ? (ru ? 'Сейчас аналитика включена.' : 'Analytics is currently on.') : (ru ? 'Сейчас аналитика выключена.' : 'Analytics is currently off.')}</p>}
     <div className="analytics-actions">
       <button type="button" className="hr-button" onClick={() => choose('deny')}>{ru ? 'Отказаться' : 'Decline'}</button>
       <button type="button" className="hr-button" onClick={() => choose('allow')}>{ru ? 'Разрешить аналитику' : 'Allow analytics'}</button>
