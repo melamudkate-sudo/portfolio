@@ -529,3 +529,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 2px solid 
 .analytics-actions .hr-button { min-width: 0; min-height: 44px; padding: 5px; border-color: #d7ddf9; background: #f7f9ff; color: #3145ba; font-size: 12px; text-align: center; cursor: pointer; }
 .analytics-actions .hr-button:hover { background: var(--accent-soft); }
 .analytics-dismiss { grid-column: 1/-1; min-height: 32px; font-size: 12px; color: var(--body-ink); cursor: pointer; }
+
+/* Let the mobile introduction follow its content, not the height of Safari's viewport. */
+@media (max-width: 560px) {
+  .hr-hero { height: auto; min-height: 0; padding-top: 64px; }
+  .hero-layout {
+    flex: none; grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+    grid-template-rows: auto auto; align-items: center; align-content: start;
+    gap: 22px 14px; padding-block: 34px 22px;
+  }
+  .hero-identity { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; }
+  .hero-position { font-size: clamp(8px,2.4vw,10px); gap: 5px; line-height: 1.5; letter-spacing: .035em; }
+  .hero-position > span { flex: 0 0 5px; height: 5px; }
+  .hr-hero h1 { font-size: clamp(26px,8.4vw,44px); line-height: 1.04; margin: 8px 0 0; }
+  .hero-portrait { grid-column: 2; grid-row: 1; width: min(100%, 162px); justify-self: center; }
+  .hero-portrait::before { inset: -5px -7px; }
+  .hero-portrait::after { width: 5px; height: 5px; box-shadow: 0 0 0 3px #e9eeff; }
+  .portrait-spark { width: 27px; height: 27px; border-radius: 8px; top: -4px; right: -3px; }
+  .portrait-spark svg { width: 16px; height: 16px; }
+  .hero-copy { grid-column: 1 / -1; grid-row: 2; padding-bottom: 0; }
+  .hero-lead { max-width: 26ch; font-size: clamp(18px,4.7vw,22px); line-height: 1.35; }
+  .hero-description { display: none; }
+  .hero-copy .hr-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; gap: 8px; }
+  .hero-copy .hr-button { min-height: 46px; gap: 6px; padding: 8px; text-align: center; }
+  .hero-copy .hr-button svg { width: 15px; height: 15px; }
+  .hero-resume-link { min-height: 32px; margin-top: 6px; }
+  .hero-bottom { padding-block: 12px; }
+}
