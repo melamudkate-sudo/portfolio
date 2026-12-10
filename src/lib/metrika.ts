@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { readAnalyticsChoice, analyticsChoiceEvent } from './analytics-choice'
 
 export type Goal =
   | 'projects_click'
@@ -16,14 +17,95 @@ export type Goal =
   | 'projects_view'
   | 'contacts_view'
 
-type Metrika = (counter: number, method: 'reachGoal', goal: Goal, params?: Record<string, unknown>, callback?: () => void) => void
+type Metrika = {
+  (counter: number, method: 'init', options: Record<string, unknown>): void
+  (counter: number, method: 'hit', url: string, options: Record<string, unknown>): void
+  (counter: number, method: 'destruct'): void
+  (counter: number, method: 'reachGoal', goal: Goal, params?: Record<string, unknown>, callback?: () => void): void
+  a?: IArguments[]
+  l?: number
+}
 
 declare global {
   interface Window { ym?: Metrika }
 }
 
+const counter = 113423608
+const entryUrl = window.location.href
+let started = false
+let paused = false
+let script: HTMLScriptElement | undefined
+
+export function startMetrika() {
+  if (started || readAnalyticsChoice() !== 'allow') return
+  // A denied, then enabled visit can safely start a clean counter on the next page load.
+  if (paused) { window.location.reload(); return }
+  started = true
+  const queue: Metrika = function () { (queue.a ??= []).push(arguments) }
+  queue.l = Date.now()
+  window.ym = queue
+  const url = new URL(entryUrl)
+  url.hash = ''
+  for (const key of [...url.searchParams.keys()]) {
+    if (!/^utm_(source|medium|campaign|content|term|id)$/i.test(key)) url.searchParams.delete(key)
+  }
+  let referer = ''
+  if (document.referrer) {
+    try { const ref = new URL(document.referrer); referer = ref.origin + ref.pathname } catch { /* Empty referrer. */ }
+  }
+  const tagged = [...url.searchParams.keys()].some(key => /^utm_/i.test(key))
+  queue(counter, 'init', {
+    ssr: true, webvisor: false, clickmap: false, trackLinks: false,
+    accurateTrackBounce: true, referrer: referer, url: url.href, defer: tagged,
+  })
+  if (tagged) {
+    queue(counter, 'hit', url.href, { referer, callback: () => {
+      if (!started) return
+      const current = new URL(window.location.href)
+      for (const key of [...current.searchParams.keys()]) {
+        if (/^utm_/i.test(key)) current.searchParams.delete(key)
+      }
+      window.history.replaceState(window.history.state, '', current.pathname + current.search + current.hash)
+    } })
+  }
+  script = document.createElement('script')
+  script.async = true
+  script.src = 'https://mc.yandex.ru/metrika/tag.js?id=113423608'
+  document.head.appendChild(script)
+  window.dispatchEvent(new Event(analyticsChoiceEvent))
+}
+
+export function stopMetrika() {
+  if (!started) return
+  started = false
+  paused = true
+  const ym = window.ym
+  try { ym?.(counter, 'destruct') } catch { /* Reload below starts with the new choice. */ }
+  if (ym?.a) ym.a.length = 0
+  script?.remove()
+  delete window.ym
+  // Remove site-scoped analytics cookies; third-party cookie storage is not accessible here.
+  const analyticsKey = /^(_ym[_-]|yandex_metrika)/
+  for (const entry of document.cookie.split(';')) {
+    const name = entry.split('=')[0].trim()
+    if (!analyticsKey.test(name)) continue
+    for (const domain of ['', '; Domain=' + location.hostname]) {
+      document.cookie = `${name}=; Max-Age=0; Path=/${domain}`
+    }
+  }
+  for (const getStorage of [() => localStorage, () => sessionStorage]) {
+    try {
+      const storage = getStorage()
+      for (let i = storage.length - 1; i >= 0; i--) {
+        const name = storage.key(i)
+        if (name && (analyticsKey.test(name) || name.startsWith(`metrika:${counter}:`))) storage.removeItem(name)
+      }
+    } catch { /* Storage may be restricted by the browser. */ }
+  }
+}
+
 export function trackGoal(goal: Goal, callback?: () => void): boolean {
-  if (typeof window.ym !== 'function') return false
+  if (!started || readAnalyticsChoice() !== 'allow' || typeof window.ym !== 'function') return false
   try {
     if (callback) window.ym(113423608, 'reachGoal', goal, {}, callback)
     else window.ym(113423608, 'reachGoal', goal)
@@ -44,7 +126,7 @@ export function trackLinkGoal(event: MouseEvent<HTMLAnchorElement>, goal: Goal) 
     trackGoal(goal)
     return
   }
-  if (typeof window.ym !== 'function') return
+  if (!started || readAnalyticsChoice() !== 'allow' || typeof window.ym !== 'function') return
 
   event.preventDefault()
   let followed = false

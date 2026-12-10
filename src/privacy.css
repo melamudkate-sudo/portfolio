@@ -1,0 +1,19 @@
+@import "@fontsource-variable/golos-text";
+
+:root { font: 16px/1.65 'Golos Text Variable', sans-serif; color: #20242b; background: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #3e50c8; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid #495ce8; outline-offset: 4px; }
+.policy-frame { width: min(100% - 44px, 752px); margin-inline: auto; }
+.policy-hero { padding-block: 26px 34px; background: radial-gradient(ellipse at 86% 30%, #e4ebff, transparent 70%), #f7f9ff; border-bottom: 1px solid #dfe3e7; }
+.policy-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+.policy-nav a { display: inline-flex; align-items: center; min-height: 36px; }
+.policy-label { margin: 26px 0 6px; font-size: 11px; font-weight: 550; letter-spacing: .12em; color: #495ce8; }
+h1 { margin: 0; font-size: clamp(32px, 6vw, 56px); font-weight: 520; letter-spacing: -.055em; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+.policy-date { margin-bottom: 0; font-size: 13px; color: #4f5864; }
+main { padding-block: 22px 40px; }
+section { padding-block: 19px; border-bottom: 1px solid #dfe3e7; }
+h2 { margin: 0 0 6px; font-size: 20px; font-weight: 560; letter-spacing: -.025em; }
+section p { margin: 0; color: #4f5864; overflow-wrap: anywhere; }
+section p + p { margin-top: 9px; }

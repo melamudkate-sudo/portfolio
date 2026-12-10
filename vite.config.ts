@@ -17,6 +17,11 @@ function resumeRevision(filename: string): string | null {
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
+  build: {
+    rolldownOptions: {
+      input: ['index.html', 'privacy.html', 'privacy-en.html'].map(file => path.join(projectRoot, file)),
+    },
+  },
   define: {
     __RESUME_RU_REVISION__: JSON.stringify(resumeRevision('resume.pdf')),
     __RESUME_EN_REVISION__: JSON.stringify(resumeRevision('resume-en.pdf')),

@@ -1,3 +1,4 @@
+import { AnalyticsPreferences } from '@/components/layout/analytics-preferences'
 import { Footer } from '@/components/layout/footer'
 import { Navbar } from '@/components/layout/navbar'
 import { About } from '@/components/sections/about'
@@ -7,9 +8,11 @@ import { Growth, Personal, Resume } from '@/components/sections/next'
 import { Hero } from '@/components/sections/hero'
 import { Skills, Tools } from '@/components/sections/skills'
 import './portfolio.css'
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function App() {
+  const [preferencesOpen, setPreferencesOpen] = useState(false)
+  const preferencesOrigin = useRef<HTMLButtonElement | null>(null)
   useEffect(() => {
     const previousRestoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
@@ -50,7 +53,12 @@ function App() {
         <Resume />
         <Personal />
       </main>
-      <Footer />
+      <Footer onAnalyticsSettings={button => { preferencesOrigin.current = button; setPreferencesOpen(true) }} />
+      <AnalyticsPreferences open={preferencesOpen} onClose={() => {
+        setPreferencesOpen(false)
+        preferencesOrigin.current?.focus({ preventScroll: true })
+        preferencesOrigin.current = null
+      }} />
     </div>
   )
 }

@@ -2,40 +2,6 @@
 <html lang="ru" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-      (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113423608', 'ym');
-
-      (function () {
-        // Capture the entry URL before the app or analytics can change history.
-        const entryUrl = location.href;
-        const hasUtm = [...new URL(entryUrl).searchParams.keys()].some(key => /^utm_/i.test(key));
-
-        // Tagged entries get one explicit first hit; ordinary entries stay automatic.
-        ym(113423608, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: entryUrl, accurateTrackBounce:true, trackLinks:true, defer:hasUtm});
-        if (!hasUtm) return;
-
-        ym(113423608, 'hit', entryUrl, {
-          referer: document.referrer,
-          callback: function () {
-            // Metrika calls this only after sending this page view, not just init.
-            try {
-              const url = new URL(location.href);
-              const keys = [...url.searchParams.keys()].filter(key => /^utm_/i.test(key));
-              if (!keys.length) return;
-              keys.forEach(key => url.searchParams.delete(key));
-              history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-            } catch { /* URL cleanup must never break the site. */ }
-          }
-        });
-      })();
-    </script>
-    <!-- /Yandex.Metrika counter -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2" />
@@ -120,7 +86,6 @@
     </script>
   </head>
   <body>
-    <noscript><div><img src="https://mc.yandex.ru/watch/113423608" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <div id="root">
       <main lang="ru" style="max-width:760px;margin:12vh auto 0;padding:24px;color:#1f2937;font:17px/1.6 system-ui,sans-serif;background:#fff;border-radius:12px">
         <p>Aggesiya — личное профессиональное портфолио</p>

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { trackViewOnce } from '@/lib/metrika'
 
+import { analyticsChoiceEvent } from '@/lib/analytics-choice'
+
 const VIEW_DWELL_MS = 900
 
 export function useGoalView(goal: 'projects_view' | 'contacts_view') {
@@ -38,10 +40,12 @@ export function useGoalView(goal: 'projects_view' | 'contacts_view') {
     }, { threshold: 0.5, rootMargin: '-72px 0px 0px 0px' })
     observer.observe(heading.current)
     document.addEventListener('visibilitychange', checkVisibility)
+    window.addEventListener(analyticsChoiceEvent, checkVisibility)
     return () => {
       stopTimer()
       observer.disconnect()
       document.removeEventListener('visibilitychange', checkVisibility)
+      window.removeEventListener(analyticsChoiceEvent, checkVisibility)
     }
   }, [goal])
   return heading
